@@ -39,13 +39,13 @@ const onboardingSteps = [
 
 export default function DropoffVisualization() {
   return (
-    <section className="py-24 px-4 sm:px-6 lg:px-8 bg-white relative overflow-hidden">
+    <section className="py-16 px-4 sm:px-6 lg:px-8 bg-white relative overflow-hidden">
       <div className="absolute inset-0 bg-grid-pattern opacity-5" />
 
       <div className="max-w-7xl mx-auto relative z-10">
         {/* Section header */}
         <motion.div 
-          className="text-center mb-16"
+          className="text-center mb-12"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-100px" }}
@@ -72,7 +72,7 @@ export default function DropoffVisualization() {
         </motion.div>
 
         {/* Main visualization */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start mb-16">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
           {/* Left: Flow visualization */}
           <div>
             <motion.h3 
@@ -218,54 +218,6 @@ export default function DropoffVisualization() {
             </motion.div>
           </div>
         </div>
-
-        {/* Phone mockups row */}
-        <motion.div 
-          className="bg-gradient-to-br from-gray-50 to-purple-50/30 rounded-3xl border-2 border-gray-200 p-8 sm:p-12"
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.6 }}
-        >
-          <motion.h3 
-            className="text-center text-lg font-bold mb-8 text-gray-900"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-100px" }}
-            transition={{ duration: 0.5, delay: 0.2 }}
-          >
-            Visual Flow Preview
-          </motion.h3>
-          
-          <div className="flex items-center justify-center gap-4 sm:gap-8 flex-wrap">
-            {onboardingSteps.map((step, index) => (
-              <div key={index} className="flex items-center">
-                <PhoneMockup step={step} index={index} />
-                {index < onboardingSteps.length - 1 && (
-                  <div className="hidden sm:block mx-4">
-                    <PixelArrow />
-                  </div>
-                )}
-              </div>
-            ))}
-          </div>
-        </motion.div>
-
-        {/* Bottom CTA */}
-        <motion.div 
-          className="mt-12 text-center"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-50px" }}
-          transition={{ duration: 0.6 }}
-        >
-          <p className="text-lg text-gray-600 mb-4">
-            Stop guessing. Start measuring.
-          </p>
-          <button className="px-8 py-4 bg-gradient-to-r from-purple-600 to-indigo-600 text-white font-semibold rounded-lg hover:from-purple-700 hover:to-indigo-700 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:ring-offset-2 transform hover:scale-105 transition-all shadow-lg">
-            Try Analytics Demo
-          </button>
-        </motion.div>
       </div>
     </section>
   )
@@ -338,55 +290,3 @@ function StepConnector({ nextStep }: { nextStep: typeof onboardingSteps[0] }) {
     </div>
   )
 }
-
-function PhoneMockup({ step, index }: { step: typeof onboardingSteps[0]; index: number }) {
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-50px" }}
-      transition={{ delay: index * 0.1, duration: 0.5 }}
-      className="relative"
-    >
-      <div className="w-20 sm:w-28 aspect-[9/16] bg-gray-900 rounded-2xl p-1 shadow-xl">
-        {/* Notch */}
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-12 sm:w-16 h-3 sm:h-4 bg-gray-900 rounded-b-2xl z-10" />
-        
-        {/* Screen */}
-        <div className={`w-full h-full bg-gradient-to-br ${step.color} rounded-xl flex flex-col items-center justify-center relative overflow-hidden`}>
-          <div className="absolute inset-0 bg-white/10" />
-          <div className="relative z-10 text-center">
-            <div className="text-2xl sm:text-3xl mb-1">{step.emoji}</div>
-            <div className="text-white text-[10px] sm:text-xs font-semibold opacity-90 px-2">
-              {step.title}
-            </div>
-          </div>
-        </div>
-      </div>
-      
-      {/* Step number badge */}
-      <div className="absolute -bottom-3 left-1/2 -translate-x-1/2 px-2 py-0.5 bg-gray-900 text-white rounded-full text-[10px] font-bold">
-        {index + 1}
-      </div>
-    </motion.div>
-  )
-}
-
-function PixelArrow() {
-  return (
-    <svg width="24" height="12" viewBox="0 0 24 12" fill="none" className="text-purple-400">
-      <motion.path
-        d="M0 6H18M18 6L14 2M18 6L14 10"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="square"
-        strokeLinejoin="miter"
-        initial={{ pathLength: 0, opacity: 0 }}
-        whileInView={{ pathLength: 1, opacity: 1 }}
-        viewport={{ once: true, margin: "-50px" }}
-        transition={{ duration: 0.8, delay: 0.3 }}
-      />
-    </svg>
-  )
-}
-

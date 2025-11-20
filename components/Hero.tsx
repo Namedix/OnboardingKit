@@ -40,7 +40,7 @@ export default function Hero() {
 
       <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20 text-center">
         {/* Pixel badge */}
-        <div className="inline-flex items-center gap-2 px-4 py-2 mb-8 bg-white/80 backdrop-blur-sm border border-purple-200 rounded-full shadow-sm">
+        <div className="inline-flex items-center gap-2 px-4 py-2 mb-8 mt-12 bg-white/80 backdrop-blur-sm border border-purple-200 rounded-full shadow-sm">
           <span className="w-2 h-2 bg-gradient-to-r from-purple-500 to-pink-500 rounded-sm animate-pulse" />
           <span className="text-sm font-medium text-gray-700">
             Launching Soon

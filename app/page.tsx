@@ -1,6 +1,7 @@
 import Navigation from '@/components/Navigation'
 import Hero from '@/components/Hero'
 import Features from '@/components/Features'
+import BuildYourWay from '@/components/BuildYourWay'
 import ConversionProof from '@/components/ConversionProof'
 import DropoffVisualization from '@/components/DropoffVisualization'
 import QRPreview from '@/components/QRPreview'
@@ -17,6 +18,7 @@ export default function Home() {
         <div id="features">
           <Features />
         </div>
+        <BuildYourWay />
         <ConversionProof />
         <div id="analytics">
           <DropoffVisualization />
