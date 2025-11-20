@@ -1,6 +1,7 @@
 import Hero from '@/components/Hero'
 import Features from '@/components/Features'
 import ConversionProof from '@/components/ConversionProof'
+import DropoffVisualization from '@/components/DropoffVisualization'
 import TemplatesGallery from '@/components/TemplatesGallery'
 import Footer from '@/components/Footer'
 
@@ -10,6 +11,7 @@ export default function Home() {
       <Hero />
       <Features />
       <ConversionProof />
+      <DropoffVisualization />
       <TemplatesGallery />
       <Footer />
     </main>
