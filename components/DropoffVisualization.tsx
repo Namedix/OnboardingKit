@@ -162,7 +162,7 @@ export default function DropoffVisualization() {
 
             {/* Live events feed */}
             <motion.div 
-              className="bg-gradient-to-br from-purple-50 to-blue-50 border-2 border-purple-200 rounded-xl p-6"
+              className="bg-gradient-to-br from-emerald-50 to-cyan-50 border-2 border-emerald-200 rounded-xl p-6"
               initial={{ opacity: 0, x: 20 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true, margin: "-100px" }}
@@ -215,9 +215,75 @@ export default function DropoffVisualization() {
               <span className="px-3 py-1 bg-white border border-gray-200 rounded-full text-xs font-mono text-gray-600">
                 Auto-batching
               </span>
+              <span className="px-3 py-1 bg-white border border-gray-200 rounded-full text-xs font-mono text-gray-600">
+                Session Recording
+              </span>
+              <span className="px-3 py-1 bg-white border border-gray-200 rounded-full text-xs font-mono text-gray-600">
+                Offline Support
+              </span>
             </motion.div>
           </div>
         </div>
+
+        {/* AI Insights - Full Width */}
+        <motion.div
+          className="mt-12"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-100px" }}
+          transition={{ duration: 0.6, delay: 0.5 }}
+        >
+          <div className="bg-gradient-to-br from-purple-50 via-white to-indigo-50 border-2 border-purple-200 rounded-xl p-8 relative overflow-hidden">
+            {/* Background decoration */}
+            <div className="absolute top-0 right-0 w-32 h-32 bg-purple-500/5 rounded-full blur-2xl" />
+            
+            <div className="relative z-10">
+              <div className="flex items-center gap-2 mb-4">
+                <svg className="w-5 h-5" viewBox="0 0 24 24" fill="url(#aiGradient2)">
+                  <defs>
+                    <linearGradient id="aiGradient2" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stopColor="#9333ea" />
+                      <stop offset="100%" stopColor="#4f46e5" />
+                    </linearGradient>
+                  </defs>
+                  <path fillRule="evenodd" clipRule="evenodd" d="M9 4.5a.75.75 0 01.721.544l.813 2.846a3.75 3.75 0 002.576 2.576l2.846.813a.75.75 0 010 1.442l-2.846.813a3.75 3.75 0 00-2.576 2.576l-.813 2.846a.75.75 0 01-1.442 0l-.813-2.846a3.75 3.75 0 00-2.576-2.576l-2.846-.813a.75.75 0 010-1.442l2.846-.813A3.75 3.75 0 007.466 7.89l.813-2.846A.75.75 0 019 4.5zM18 1.5a.75.75 0 01.728.568l.258 1.036c.236.94.97 1.674 1.91 1.91l1.036.258a.75.75 0 010 1.456l-1.036.258c-.94.236-1.674.97-1.91 1.91l-.258 1.036a.75.75 0 01-1.456 0l-.258-1.036a2.625 2.625 0 00-1.91-1.91l-1.036-.258a.75.75 0 010-1.456l1.036-.258a2.625 2.625 0 001.91-1.91l.258-1.036A.75.75 0 0118 1.5zM16.5 15a.75.75 0 01.728.568l.394 1.933c.155.641.644 1.13 1.285 1.285l1.933.394a.75.75 0 010 1.456l-1.933.394c-.641.155-1.13.644-1.285 1.285l-.394 1.933a.75.75 0 01-1.456 0l-.394-1.933a1.5 1.5 0 00-1.285-1.285l-1.933-.394a.75.75 0 010-1.456l1.933-.394a1.5 1.5 0 001.285-1.285l.394-1.933A.75.75 0 0116.5 15z" />
+                </svg>
+                <span className="font-bold text-gray-900">AI Insights</span>
+                <span className="px-2 py-0.5 bg-gradient-to-r from-purple-600 to-indigo-600 text-white text-xs rounded-full font-semibold">
+                  Beta
+                </span>
+              </div>
+
+              <p className="text-sm text-gray-600 mb-6">
+                Our AI analyzes user behavior patterns to identify why users drop off
+              </p>
+
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <AIInsightItem
+                  icon="⚠️"
+                  title="Permission friction detected"
+                  description="65% of users drop off when asked for 3+ permissions at once"
+                  severity="high"
+                  index={0}
+                />
+                <AIInsightItem
+                  icon="⏱️"
+                  title="Profile setup too long"
+                  description="Users spend avg. 2.5 min on profile setup. Consider splitting into steps"
+                  severity="medium"
+                  index={1}
+                />
+                <AIInsightItem
+                  icon="💡"
+                  title="Missing value proposition"
+                  description="Users who see feature highlights before permissions are 40% more likely to continue"
+                  severity="low"
+                  index={2}
+                />
+              </div>
+            </div>
+          </div>
+        </motion.div>
       </div>
     </section>
   )
@@ -288,5 +354,52 @@ function StepConnector({ nextStep }: { nextStep: typeof onboardingSteps[0] }) {
         <span>{nextStep.users} continue</span>
       </div>
     </div>
+  )
+}
+
+function AIInsightItem({ 
+  icon, 
+  title, 
+  description, 
+  severity,
+  index 
+}: { 
+  icon: string
+  title: string
+  description: string
+  severity: 'high' | 'medium' | 'low'
+  index: number
+}) {
+  const severityColors = {
+    high: 'border-red-200 bg-red-50/50',
+    medium: 'border-orange-200 bg-orange-50/50',
+    low: 'border-blue-200 bg-blue-50/50',
+  }
+
+  const severityDots = {
+    high: 'bg-red-500',
+    medium: 'bg-orange-500',
+    low: 'bg-blue-500',
+  }
+
+  return (
+    <motion.div
+      initial={{ opacity: 0, x: -10 }}
+      whileInView={{ opacity: 1, x: 0 }}
+      viewport={{ once: true, margin: "-100px" }}
+      transition={{ duration: 0.4, delay: index * 0.1 }}
+      className={`border rounded-lg p-3 ${severityColors[severity]}`}
+    >
+      <div className="flex items-start gap-3">
+        <span className="text-lg flex-shrink-0">{icon}</span>
+        <div className="flex-1 min-w-0">
+          <div className="flex items-center gap-2 mb-1">
+            <div className={`w-1.5 h-1.5 rounded-full ${severityDots[severity]}`} />
+            <h4 className="text-sm font-bold text-gray-900">{title}</h4>
+          </div>
+          <p className="text-xs text-gray-600 leading-relaxed">{description}</p>
+        </div>
+      </div>
+    </motion.div>
   )
 }
