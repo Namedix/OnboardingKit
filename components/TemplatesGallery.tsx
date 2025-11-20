@@ -10,6 +10,7 @@ const templates = [
     screens: 5,
     color: 'from-blue-400 to-cyan-400',
     description: 'KYC, account setup, security verification',
+    conversionRate: 82,
   },
   {
     name: 'Fitness App Flow',
@@ -18,6 +19,7 @@ const templates = [
     screens: 4,
     color: 'from-green-400 to-emerald-400',
     description: 'Goals, activity level, preferences',
+    conversionRate: 89,
   },
   {
     name: 'Social Network',
@@ -26,6 +28,7 @@ const templates = [
     screens: 6,
     color: 'from-purple-400 to-pink-400',
     description: 'Profile, interests, follow suggestions',
+    conversionRate: 76,
   },
   {
     name: 'E-commerce Setup',
@@ -34,6 +37,7 @@ const templates = [
     screens: 4,
     color: 'from-orange-400 to-red-400',
     description: 'Preferences, sizes, payment setup',
+    conversionRate: 85,
   },
   {
     name: 'Productivity Suite',
@@ -42,6 +46,7 @@ const templates = [
     screens: 5,
     color: 'from-indigo-400 to-purple-400',
     description: 'Workspace, integrations, notifications',
+    conversionRate: 91,
   },
   {
     name: 'Dating App',
@@ -50,6 +55,7 @@ const templates = [
     screens: 7,
     color: 'from-pink-400 to-rose-400',
     description: 'Profile, photos, preferences, matching',
+    conversionRate: 73,
   },
 ]
 
@@ -123,6 +129,7 @@ function TemplateCard({
   screens, 
   color, 
   description,
+  conversionRate,
   index
 }: {
   name: string
@@ -131,6 +138,7 @@ function TemplateCard({
   screens: number
   color: string
   description: string
+  conversionRate: number
   index: number
 }) {
   return (
@@ -180,6 +188,12 @@ function TemplateCard({
         <div className="absolute top-4 right-4 text-3xl filter drop-shadow-lg">
           {badge}
         </div>
+
+        {/* Conversion rate badge */}
+        <div className="absolute top-4 left-4 px-3 py-1 bg-green-500 text-white rounded-lg text-sm font-bold shadow-lg flex items-center gap-1">
+          <span className="text-xs">📈</span>
+          <span>{conversionRate}%</span>
+        </div>
       </div>
 
       {/* Content */}
@@ -197,9 +211,15 @@ function TemplateCard({
           {name}
         </h3>
         
-        <p className="text-sm text-gray-600">
+        <p className="text-sm text-gray-600 mb-3">
           {description}
         </p>
+
+        {/* Conversion rate info */}
+        <div className="flex items-center gap-2 pt-3 border-t border-gray-100">
+          <div className="text-xs text-gray-500">Avg. completion rate:</div>
+          <div className="text-sm font-bold text-green-600">{conversionRate}%</div>
+        </div>
       </div>
     </motion.div>
   )
