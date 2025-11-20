@@ -5,6 +5,7 @@ import ConversionProof from '@/components/ConversionProof'
 import DropoffVisualization from '@/components/DropoffVisualization'
 import QRPreview from '@/components/QRPreview'
 import TemplatesGallery from '@/components/TemplatesGallery'
+import FinalCTA from '@/components/FinalCTA'
 import Footer from '@/components/Footer'
 
 export default function Home() {
@@ -26,6 +27,7 @@ export default function Home() {
         <div id="templates">
           <TemplatesGallery />
         </div>
+        <FinalCTA />
         <Footer />
       </main>
     </>
