@@ -1,6 +1,7 @@
 'use client'
 
 import { motion } from 'framer-motion'
+import Link from 'next/link'
 
 const templates = [
   {
@@ -109,13 +110,26 @@ export default function TemplatesGallery() {
           transition={{ duration: 0.6 }}
         >
           <h3 className="text-2xl font-bold mb-3">Need something custom?</h3>
-          <p className="text-gray-600 mb-6 max-w-xl mx-auto">
-            Use our AI generator to create a unique onboarding flow tailored to your app. 
-            Just describe your app and target audience.
+          <p className="text-gray-600 mb-6 max-w-2xl mx-auto">
+            Build from scratch with our drag-and-drop builder, or let AI create a unique onboarding flow tailored to your app in seconds.
           </p>
-          <button className="px-8 py-4 bg-gradient-to-r from-purple-600 to-indigo-600 text-white font-semibold rounded-lg hover:from-purple-700 hover:to-indigo-700 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:ring-offset-2 transform hover:scale-105 transition-all shadow-lg">
-            Try AI Generator
-          </button>
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+            <a 
+              href="/#builder"
+              className="px-8 py-4 bg-white border-2 border-gray-300 text-gray-700 font-semibold rounded-lg hover:border-purple-400 hover:bg-purple-50 hover:text-purple-700 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:ring-offset-2 transform hover:scale-105 transition-all shadow-md"
+            >
+              Use Builder
+            </a>
+            <Link 
+              href="/generator"
+              className="px-8 py-4 bg-gradient-to-r from-purple-600 to-indigo-600 text-white font-semibold rounded-lg hover:from-purple-700 hover:to-indigo-700 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:ring-offset-2 transform hover:scale-105 transition-all shadow-lg flex items-center gap-2 no-underline"
+            >
+              <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+                <path fillRule="evenodd" clipRule="evenodd" d="M9 4.5a.75.75 0 01.721.544l.813 2.846a3.75 3.75 0 002.576 2.576l2.846.813a.75.75 0 010 1.442l-2.846.813a3.75 3.75 0 00-2.576 2.576l-.813 2.846a.75.75 0 01-1.442 0l-.813-2.846a3.75 3.75 0 00-2.576-2.576l-2.846-.813a.75.75 0 010-1.442l2.846-.813A3.75 3.75 0 007.466 7.89l.813-2.846A.75.75 0 019 4.5zM18 1.5a.75.75 0 01.728.568l.258 1.036c.236.94.97 1.674 1.91 1.91l1.036.258a.75.75 0 010 1.456l-1.036.258c-.94.236-1.674.97-1.91 1.91l-.258 1.036a.75.75 0 01-1.456 0l-.258-1.036a2.625 2.625 0 00-1.91-1.91l-1.036-.258a.75.75 0 010-1.456l1.036-.258a2.625 2.625 0 001.91-1.91l.258-1.036A.75.75 0 0118 1.5zM16.5 15a.75.75 0 01.728.568l.394 1.933c.155.641.644 1.13 1.285 1.285l1.933.394a.75.75 0 010 1.456l-1.933.394c-.641.155-1.13.644-1.285 1.285l-.394 1.933a.75.75 0 01-1.456 0l-.394-1.933a1.5 1.5 0 00-1.285-1.285l-1.933-.394a.75.75 0 010-1.456l1.933-.394a1.5 1.5 0 001.285-1.285l.394-1.933A.75.75 0 0116.5 15z" />
+              </svg>
+              Try AI Generator
+            </Link>
+          </div>
         </motion.div>
       </div>
     </section>

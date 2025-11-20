@@ -1,6 +1,7 @@
 'use client'
 
 import { motion } from 'framer-motion'
+import { useLanguage } from '@/contexts/LanguageContext'
 
 const onboardingSteps = [
   {
@@ -38,6 +39,8 @@ const onboardingSteps = [
 ]
 
 export default function DropoffVisualization() {
+  const { language, setLanguage } = useLanguage()
+  
   return (
     <section className="py-16 px-4 sm:px-6 lg:px-8 bg-white relative overflow-hidden">
       <div className="absolute inset-0 bg-grid-pattern opacity-5" />
@@ -135,28 +138,104 @@ export default function DropoffVisualization() {
               viewport={{ once: true, margin: "-100px" }}
               transition={{ duration: 0.6, delay: 0.1 }}
             >
-              <div className="flex items-center gap-2 mb-4">
-                <div className="w-3 h-3 rounded-full bg-red-500" />
-                <div className="w-3 h-3 rounded-full bg-yellow-500" />
-                <div className="w-3 h-3 rounded-full bg-green-500" />
-                <span className="ml-2 text-xs text-gray-400 font-mono">OnboardingViewController.swift</span>
+              <div className="flex items-center justify-between mb-4">
+                <div className="flex items-center gap-2">
+                  <div className="w-3 h-3 rounded-full bg-red-500" />
+                  <div className="w-3 h-3 rounded-full bg-yellow-500" />
+                  <div className="w-3 h-3 rounded-full bg-green-500" />
+                  <span className="ml-2 text-xs text-gray-400 font-mono">
+                    {language === 'swift' ? 'WelcomeView.swift' : 'WelcomeActivity.kt'}
+                  </span>
+                </div>
+                
+                {/* Language Toggle */}
+                <div className="flex items-center gap-1 bg-gray-800 rounded-lg p-1">
+                  <button
+                    onClick={() => setLanguage('swift')}
+                    className={`px-2.5 py-1 text-xs font-semibold rounded-md transition-all ${
+                      language === 'swift'
+                        ? 'bg-gray-700 text-white'
+                        : 'text-gray-400 hover:text-gray-300'
+                    }`}
+                  >
+                    Swift
+                  </button>
+                  <button
+                    onClick={() => setLanguage('kotlin')}
+                    className={`px-2.5 py-1 text-xs font-semibold rounded-md transition-all ${
+                      language === 'kotlin'
+                        ? 'bg-gray-700 text-white'
+                        : 'text-gray-400 hover:text-gray-300'
+                    }`}
+                  >
+                    Kotlin
+                  </button>
+                </div>
               </div>
               <pre className="text-sm font-mono leading-relaxed">
-                <code>
-                  <span className="text-purple-400">import</span> <span className="text-blue-400">OnboardingKit</span>
-                  {'\n\n'}
-                  <span className="text-gray-500">// Track each screen view</span>
-                  {'\n'}
-                  <span className="text-blue-400">OnboardingKit</span>.<span className="text-yellow-400">track</span>(<span className="text-green-400">"onboarding_start"</span>)
-                  {'\n\n'}
-                  <span className="text-gray-500">// Automatic drop-off detection</span>
-                  {'\n'}
-                  <span className="text-pink-400">onViewDidDisappear</span> {'{'}
-                  {'\n'}
-                  {'  '}<span className="text-blue-400">OnboardingKit</span>.<span className="text-yellow-400">trackExit</span>()
-                  {'\n'}
-                  {'}'}
-                </code>
+                {language === 'swift' ? (
+                  <code>
+                    <span className="text-purple-400">import</span> <span className="text-blue-400">SwiftUI</span>
+                    {'\n'}
+                    <span className="text-purple-400">import</span> <span className="text-blue-400">OnboardingKit</span>
+                    {'\n\n'}
+                    <span className="text-purple-400">struct</span> <span className="text-cyan-300">WelcomeView</span><span className="text-gray-300">:</span> <span className="text-cyan-300">View</span> <span className="text-gray-300">{'{'}</span>
+                    {'\n  '}
+                    <span className="text-purple-400">var</span> <span className="text-white">body</span><span className="text-gray-300">:</span> <span className="text-purple-400">some</span> <span className="text-cyan-300">View</span> <span className="text-gray-300">{'{'}</span>
+                    {'\n    '}
+                    <span className="text-cyan-300">VStack</span> <span className="text-gray-300">{'{'}</span>
+                    {'\n      '}
+                    <span className="text-gray-500">// Your onboarding UI</span>
+                    {'\n    '}
+                    <span className="text-gray-300">{'}'}</span>
+                    {'\n    '}
+                    <span className="text-gray-400">.</span><span className="text-yellow-400">onAppear</span> <span className="text-gray-300">{'{'}</span>
+                    {'\n      '}
+                    <span className="text-cyan-300">OnboardingKit</span><span className="text-gray-400">.</span><span className="text-yellow-400">track</span><span className="text-gray-300">(</span><span className="text-green-400">"welcome_screen"</span><span className="text-gray-300">)</span>
+                    {'\n    '}
+                    <span className="text-gray-300">{'}'}</span>
+                    {'\n    '}
+                    <span className="text-gray-400">.</span><span className="text-yellow-400">onDisappear</span> <span className="text-gray-300">{'{'}</span>
+                    {'\n      '}
+                    <span className="text-cyan-300">OnboardingKit</span><span className="text-gray-400">.</span><span className="text-yellow-400">trackExit</span><span className="text-gray-300">()</span>
+                    {'\n    '}
+                    <span className="text-gray-300">{'}'}</span>
+                    {'\n  '}
+                    <span className="text-gray-300">{'}'}</span>
+                    {'\n'}
+                    <span className="text-gray-300">{'}'}</span>
+                  </code>
+                ) : (
+                  <code>
+                    <span className="text-purple-400">import</span> <span className="text-blue-400">androidx.activity.ComponentActivity</span>
+                    {'\n'}
+                    <span className="text-purple-400">import</span> <span className="text-blue-400">com.onboardingkit.OnboardingKit</span>
+                    {'\n\n'}
+                    <span className="text-purple-400">class</span> <span className="text-cyan-300">WelcomeActivity</span> <span className="text-gray-300">:</span> <span className="text-cyan-300">ComponentActivity</span><span className="text-gray-300">()</span> <span className="text-gray-300">{'{'}</span>
+                    {'\n  '}
+                    <span className="text-purple-400">override</span> <span className="text-purple-400">fun</span> <span className="text-yellow-400">onStart</span><span className="text-gray-300">()</span> <span className="text-gray-300">{'{'}</span>
+                    {'\n    '}
+                    <span className="text-purple-400">super</span><span className="text-gray-400">.</span><span className="text-yellow-400">onStart</span><span className="text-gray-300">()</span>
+                    {'\n    '}
+                    <span className="text-gray-500">// Track screen view</span>
+                    {'\n    '}
+                    <span className="text-cyan-300">OnboardingKit</span><span className="text-gray-400">.</span><span className="text-yellow-400">track</span><span className="text-gray-300">(</span><span className="text-green-400">"welcome_screen"</span><span className="text-gray-300">)</span>
+                    {'\n  '}
+                    <span className="text-gray-300">{'}'}</span>
+                    {'\n  \n  '}
+                    <span className="text-purple-400">override</span> <span className="text-purple-400">fun</span> <span className="text-yellow-400">onStop</span><span className="text-gray-300">()</span> <span className="text-gray-300">{'{'}</span>
+                    {'\n    '}
+                    <span className="text-purple-400">super</span><span className="text-gray-400">.</span><span className="text-yellow-400">onStop</span><span className="text-gray-300">()</span>
+                    {'\n    '}
+                    <span className="text-gray-500">// Auto drop-off tracking</span>
+                    {'\n    '}
+                    <span className="text-cyan-300">OnboardingKit</span><span className="text-gray-400">.</span><span className="text-yellow-400">trackExit</span><span className="text-gray-300">()</span>
+                    {'\n  '}
+                    <span className="text-gray-300">{'}'}</span>
+                    {'\n'}
+                    <span className="text-gray-300">{'}'}</span>
+                  </code>
+                )}
               </pre>
             </motion.div>
 

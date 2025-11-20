@@ -2,10 +2,12 @@
 
 import { useState, useEffect } from 'react'
 import PixelSparkle from './PixelSparkle'
+import { useLanguage } from '@/contexts/LanguageContext'
 
 export default function Hero() {
   const [email, setEmail] = useState('')
   const [isSubmitted, setIsSubmitted] = useState(false)
+  const { language, setLanguage } = useLanguage()
   
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
@@ -91,23 +93,66 @@ export default function Hero() {
         {/* Code snippet decoration */}
         <div className="mt-16 max-w-2xl mx-auto">
           <div className="bg-gray-900 rounded-lg p-6 text-left shadow-2xl border border-gray-800">
-            <div className="flex items-center gap-2 mb-4">
-              <div className="w-3 h-3 rounded-full bg-red-500" />
-              <div className="w-3 h-3 rounded-full bg-yellow-500" />
-              <div className="w-3 h-3 rounded-full bg-green-500" />
+            <div className="flex items-center justify-between mb-4">
+              <div className="flex items-center gap-2">
+                <div className="w-3 h-3 rounded-full bg-red-500" />
+                <div className="w-3 h-3 rounded-full bg-yellow-500" />
+                <div className="w-3 h-3 rounded-full bg-green-500" />
+                <span className="ml-2 text-xs text-gray-400 font-mono">
+                  {language === 'swift' ? 'AppDelegate.swift' : 'MainActivity.kt'}
+                </span>
+              </div>
+              
+              {/* Language Toggle */}
+              <div className="flex items-center gap-1 bg-gray-800 rounded-lg p-1">
+                <button
+                  onClick={() => setLanguage('swift')}
+                  className={`px-2.5 py-1 text-xs font-semibold rounded-md transition-all ${
+                    language === 'swift'
+                      ? 'bg-gray-700 text-white'
+                      : 'text-gray-400 hover:text-gray-300'
+                  }`}
+                >
+                  Swift
+                </button>
+                <button
+                  onClick={() => setLanguage('kotlin')}
+                  className={`px-2.5 py-1 text-xs font-semibold rounded-md transition-all ${
+                    language === 'kotlin'
+                      ? 'bg-gray-700 text-white'
+                      : 'text-gray-400 hover:text-gray-300'
+                  }`}
+                >
+                  Kotlin
+                </button>
+              </div>
             </div>
-            <pre className="text-sm font-mono">
-              <code className="text-purple-400">
-                <span className="text-gray-500">// Install OnboardingKit SDK</span>
-                {'\n'}
-                <span className="text-pink-400">import</span> <span className="text-blue-400">OnboardingKit</span> <span className="text-pink-400">from</span> <span className="text-green-400">'@onboardingkit/ios'</span>
-                {'\n\n'}
-                <span className="text-gray-500">// Initialize with your API key</span>
-                {'\n'}
-                <span className="text-blue-400">OnboardingKit</span>.<span className="text-yellow-400">initialize</span>(<span className="text-green-400">'your-api-key'</span>)
-                {'\n\n'}
-                <span className="text-gray-500">// That's it! Your onboarding is live 🚀</span>
-              </code>
+            <pre className="text-sm font-mono leading-relaxed">
+              {language === 'swift' ? (
+                <code>
+                  <span className="text-gray-500">// Install OnboardingKit SDK</span>
+                  {'\n'}
+                  <span className="text-purple-400">import</span> <span className="text-blue-400">OnboardingKit</span>
+                  {'\n\n'}
+                  <span className="text-gray-500">// Initialize with your API key</span>
+                  {'\n'}
+                  <span className="text-cyan-300">OnboardingKit</span><span className="text-gray-400">.</span><span className="text-yellow-400">initialize</span><span className="text-gray-300">(</span><span className="text-green-400">"your-api-key"</span><span className="text-gray-300">)</span>
+                  {'\n\n'}
+                  <span className="text-gray-500">// That's it! Your onboarding is live 🚀</span>
+                </code>
+              ) : (
+                <code>
+                  <span className="text-gray-500">// Install OnboardingKit SDK</span>
+                  {'\n'}
+                  <span className="text-purple-400">import</span> <span className="text-blue-400">com.onboardingkit.OnboardingKit</span>
+                  {'\n\n'}
+                  <span className="text-gray-500">// Initialize with your API key</span>
+                  {'\n'}
+                  <span className="text-cyan-300">OnboardingKit</span><span className="text-gray-400">.</span><span className="text-yellow-400">initialize</span><span className="text-gray-300">(</span><span className="text-green-400">"your-api-key"</span><span className="text-gray-300">)</span>
+                  {'\n\n'}
+                  <span className="text-gray-500">// That's it! Your onboarding is live 🚀</span>
+                </code>
+              )}
             </pre>
           </div>
         </div>
