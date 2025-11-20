@@ -1,3 +1,4 @@
+import Navigation from '@/components/Navigation'
 import Hero from '@/components/Hero'
 import Features from '@/components/Features'
 import ConversionProof from '@/components/ConversionProof'
@@ -8,15 +9,26 @@ import Footer from '@/components/Footer'
 
 export default function Home() {
   return (
-    <main className="min-h-screen">
-      <Hero />
-      <Features />
-      <ConversionProof />
-      <DropoffVisualization />
-      <QRPreview />
-      <TemplatesGallery />
-      <Footer />
-    </main>
+    <>
+      <Navigation />
+      <main className="min-h-screen">
+        <Hero />
+        <div id="features">
+          <Features />
+        </div>
+        <ConversionProof />
+        <div id="analytics">
+          <DropoffVisualization />
+        </div>
+        <div id="preview">
+          <QRPreview />
+        </div>
+        <div id="templates">
+          <TemplatesGallery />
+        </div>
+        <Footer />
+      </main>
+    </>
   )
 }
 
