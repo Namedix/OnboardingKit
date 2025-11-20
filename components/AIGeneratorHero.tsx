@@ -2,10 +2,12 @@
 
 import { motion, AnimatePresence } from 'framer-motion'
 import { useState } from 'react'
+import PixelSparkle from './PixelSparkle'
 
 export default function AIGeneratorHero() {
   const [step, setStep] = useState<'input' | 'loading' | 'result'>('input')
   const [appDescription, setAppDescription] = useState('')
+  const [appUrl, setAppUrl] = useState('')
   const [selectedFeatures, setSelectedFeatures] = useState<string[]>([])
 
   const features = [
@@ -34,6 +36,7 @@ export default function AIGeneratorHero() {
   const handleReset = () => {
     setStep('input')
     setAppDescription('')
+    setAppUrl('')
     setSelectedFeatures([])
   }
 
@@ -43,6 +46,26 @@ export default function AIGeneratorHero() {
       <div className="absolute inset-0 bg-grid-pattern opacity-5" />
       <div className="absolute top-20 left-10 w-32 h-32 bg-purple-500/10 rounded-full blur-3xl" />
       <div className="absolute bottom-20 right-10 w-40 h-40 bg-pink-500/10 rounded-full blur-3xl" />
+      
+      {/* Pixel sparkles decoration */}
+      <div className="absolute top-32 left-[10%]">
+        <PixelSparkle color="purple" size="sm" />
+      </div>
+      <div className="absolute top-48 right-[12%]">
+        <PixelSparkle color="blue" size="md" />
+      </div>
+      <div className="absolute bottom-40 left-[15%]">
+        <PixelSparkle color="pink" size="sm" />
+      </div>
+      <div className="absolute bottom-56 right-[20%]">
+        <PixelSparkle color="green" size="xs" />
+      </div>
+      <div className="absolute top-[60%] left-[8%]">
+        <PixelSparkle color="purple" size="xs" />
+      </div>
+      <div className="absolute top-[40%] right-[8%]">
+        <PixelSparkle color="pink" size="sm" />
+      </div>
 
       <div className="max-w-5xl mx-auto relative z-10">
         <AnimatePresence mode="wait">
@@ -67,12 +90,13 @@ export default function AIGeneratorHero() {
                 </motion.div>
 
                 <h2 className="text-4xl sm:text-5xl font-bold mb-4">
-                  Describe your app,
+                  Drop a link or describe your app,
                   <br />
                   <span className="text-gradient">get onboarding in seconds</span>
                 </h2>
                 <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-                  Our AI analyzes your app description and generates a complete onboarding flow with screens, copy, and interactions.
+                  Our AI analyzes your app and generates a complete onboarding flow. 
+                  Drop a link to extract your design system, or describe it in your own words.
                 </p>
               </div>
 
@@ -84,17 +108,50 @@ export default function AIGeneratorHero() {
                 transition={{ duration: 0.5, delay: 0.2 }}
               >
                 <div className="space-y-6">
+                  {/* URL Input */}
+                  <div>
+                    <label className="block text-sm font-semibold text-gray-700 mb-3">
+                      App Store or Website Link 
+                      <span className="ml-2 text-xs font-normal text-purple-600 bg-purple-50 px-2 py-0.5 rounded-full">
+                        ✨ Extracts design system
+                      </span>
+                    </label>
+                    <input
+                      type="url"
+                      value={appUrl}
+                      onChange={(e) => setAppUrl(e.target.value)}
+                      placeholder="https://apps.apple.com/app/your-app or https://yourapp.com"
+                      className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:ring-4 focus:ring-purple-100 focus:border-purple-400 transition-all text-gray-900 placeholder:text-gray-400"
+                    />
+                    <p className="mt-2 text-xs text-gray-500 flex items-center gap-1">
+                      <svg className="w-3 h-3" fill="currentColor" viewBox="0 0 20 20">
+                        <path fillRule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clipRule="evenodd" />
+                      </svg>
+                      We'll analyze colors, typography, and style from your app or website
+                    </p>
+                  </div>
+
+                  {/* Divider */}
+                  <div className="relative">
+                    <div className="absolute inset-0 flex items-center">
+                      <div className="w-full border-t border-gray-200" />
+                    </div>
+                    <div className="relative flex justify-center text-xs">
+                      <span className="px-2 bg-white text-gray-500 font-medium">OR</span>
+                    </div>
+                  </div>
+
                   {/* Text Input */}
                   <div>
                     <label className="block text-sm font-semibold text-gray-700 mb-3">
-                      What does your app do? <span className="text-red-500">*</span>
+                      Describe your app
                     </label>
                     <textarea
                       value={appDescription}
                       onChange={(e) => setAppDescription(e.target.value)}
                       placeholder="e.g., A fitness app that helps users track workouts, set goals, and connect with personal trainers..."
                       className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:ring-4 focus:ring-purple-100 focus:border-purple-400 transition-all resize-none text-gray-900 placeholder:text-gray-400"
-                      rows={4}
+                      rows={3}
                     />
                   </div>
 
@@ -125,14 +182,14 @@ export default function AIGeneratorHero() {
                   {/* Continue Button */}
                   <motion.button
                     onClick={handleContinue}
-                    disabled={!appDescription.trim()}
+                    disabled={!appDescription.trim() && !appUrl.trim()}
                     className={`w-full py-4 rounded-xl font-bold text-lg transition-all ${
-                      appDescription.trim()
+                      appDescription.trim() || appUrl.trim()
                         ? 'bg-gradient-to-r from-purple-600 to-indigo-600 text-white hover:from-purple-700 hover:to-indigo-700 shadow-lg hover:shadow-xl'
                         : 'bg-gray-200 text-gray-400 cursor-not-allowed'
                     }`}
-                    whileHover={appDescription.trim() ? { scale: 1.02 } : {}}
-                    whileTap={appDescription.trim() ? { scale: 0.98 } : {}}
+                    whileHover={appDescription.trim() || appUrl.trim() ? { scale: 1.02 } : {}}
+                    whileTap={appDescription.trim() || appUrl.trim() ? { scale: 0.98 } : {}}
                   >
                     Generate Onboarding →
                   </motion.button>
@@ -173,7 +230,7 @@ export default function AIGeneratorHero() {
                 {/* Loading Steps */}
                 <div className="space-y-4 mb-8">
                   {[
-                    { text: 'Analyzing your app description', delay: 0 },
+                    { text: appUrl ? 'Extracting design system from link' : 'Analyzing your app description', delay: 0 },
                     { text: 'Generating onboarding screens', delay: 0.8 },
                     { text: 'Creating copy and interactions', delay: 1.6 },
                     { text: 'Building preview...', delay: 2.4 },
@@ -263,12 +320,29 @@ export default function AIGeneratorHero() {
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ duration: 0.5, delay: 0.3 }}
                   >
-                    <div>
-                      <h3 className="text-xl font-bold mb-2">What you described:</h3>
-                      <p className="text-gray-600 bg-gray-50 rounded-lg p-4 border border-gray-200">
-                        {appDescription}
-                      </p>
-                    </div>
+                    {appUrl && (
+                      <div>
+                        <h3 className="text-xl font-bold mb-2">App Link:</h3>
+                        <div className="bg-gradient-to-br from-purple-50 to-blue-50 rounded-lg p-4 border border-purple-200">
+                          <p className="text-gray-700 font-mono text-sm break-all">{appUrl}</p>
+                          <p className="text-xs text-purple-600 mt-2 flex items-center gap-1">
+                            <svg className="w-3 h-3" fill="currentColor" viewBox="0 0 20 20">
+                              <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+                            </svg>
+                            Design system extracted
+                          </p>
+                        </div>
+                      </div>
+                    )}
+                    
+                    {appDescription && (
+                      <div>
+                        <h3 className="text-xl font-bold mb-2">What you described:</h3>
+                        <p className="text-gray-600 bg-gray-50 rounded-lg p-4 border border-gray-200">
+                          {appDescription}
+                        </p>
+                      </div>
+                    )}
 
                     {selectedFeatures.length > 0 && (
                       <div>
