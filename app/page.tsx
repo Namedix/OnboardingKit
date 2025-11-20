@@ -18,7 +18,9 @@ export default function Home() {
         <div id="features">
           <Features />
         </div>
-        <BuildYourWay />
+        <div id="builder">
+          <BuildYourWay />
+        </div>
         <ConversionProof />
         <div id="analytics">
           <DropoffVisualization />

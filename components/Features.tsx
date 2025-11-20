@@ -156,32 +156,120 @@ function FeatureCard({ icon, title, description, color, index }: {
   color: 'purple' | 'blue' | 'green' | 'pink'
   index: number
 }) {
+  const colorMap = {
+    purple: {
+      gradient: 'from-purple-500 to-pink-500',
+      bg: 'from-purple-50 to-pink-50',
+      border: 'border-purple-200',
+      hoverBorder: 'group-hover:border-purple-400',
+      accent: 'bg-purple-100 text-purple-700',
+      iconBg: 'bg-gradient-to-br from-purple-100 to-pink-100',
+    },
+    blue: {
+      gradient: 'from-blue-500 to-cyan-500',
+      bg: 'from-blue-50 to-cyan-50',
+      border: 'border-blue-200',
+      hoverBorder: 'group-hover:border-blue-400',
+      accent: 'bg-blue-100 text-blue-700',
+      iconBg: 'bg-gradient-to-br from-blue-100 to-cyan-100',
+    },
+    green: {
+      gradient: 'from-green-500 to-emerald-500',
+      bg: 'from-green-50 to-emerald-50',
+      border: 'border-green-200',
+      hoverBorder: 'group-hover:border-green-400',
+      accent: 'bg-green-100 text-green-700',
+      iconBg: 'bg-gradient-to-br from-green-100 to-emerald-100',
+    },
+    pink: {
+      gradient: 'from-pink-500 to-rose-500',
+      bg: 'from-pink-50 to-rose-50',
+      border: 'border-pink-200',
+      hoverBorder: 'group-hover:border-pink-400',
+      accent: 'bg-pink-100 text-pink-700',
+      iconBg: 'bg-gradient-to-br from-pink-100 to-rose-100',
+    },
+  }
+
+  const colors = colorMap[color]
+
+  const highlights: Record<string, string[]> = {
+    'Native SDKs': ['Swift & Kotlin', 'Type-safe', 'Lightweight'],
+    'Web Builder': ['Drag & Drop', 'No Code', 'Real-time'],
+    'A/B Testing Suite': ['Auto-optimize', 'Statistical', 'Easy setup'],
+    'Analytics Dashboard': ['Real-time', 'Visual funnels', 'Deep insights'],
+    'Template Library': ['Hand-crafted', 'Best practices', 'Customizable'],
+    'AI Generator': ['Instant', 'Smart copy', 'Full flows'],
+  }
+
   return (
     <motion.div 
-      className="group relative bg-white border-2 border-gray-200 rounded-2xl p-8 hover:border-purple-300 hover:shadow-xl"
+      className={`group relative bg-white border-2 ${colors.border} ${colors.hoverBorder} rounded-2xl overflow-hidden`}
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-100px", amount: 0.3 }}
       transition={{ duration: 0.6, delay: index * 0.1 }}
-      whileHover={{ y: -4, transition: { duration: 0.2 } }}
+      whileHover={{ y: -4, boxShadow: "0 25px 50px -12px rgba(0, 0, 0, 0.25)", transition: { duration: 0.2 } }}
     >
-      {/* Gradient overlay on hover */}
-      <div className="absolute inset-0 bg-gradient-to-br from-purple-50/50 to-blue-50/50 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity" />
+      {/* Top gradient accent bar */}
+      <div className={`h-1.5 bg-gradient-to-r ${colors.gradient}`} />
       
-      <div className="relative z-10">
-        <div className="mb-6">
+      {/* Background gradient overlay on hover */}
+      <div className={`absolute inset-0 bg-gradient-to-br ${colors.bg} opacity-0 group-hover:opacity-50 transition-opacity duration-300`} />
+      
+      {/* Pixel decoration */}
+      <div className="absolute top-4 right-4 opacity-10 group-hover:opacity-20 transition-opacity duration-300">
+        <div className="w-16 h-16">
+          <PixelSparkleDecoration />
+        </div>
+      </div>
+      
+      <div className="relative z-10 p-8">
+        {/* Icon with background */}
+        <div className={`mb-6 inline-flex p-4 rounded-2xl ${colors.iconBg} group-hover:scale-110 transition-transform duration-300`}>
           <PixelIcon type={icon} color={color} />
         </div>
         
-        <h3 className="text-xl font-bold mb-3 text-gray-900">
+        <h3 className="text-xl font-bold mb-3 text-gray-900 group-hover:text-gray-900">
           {title}
         </h3>
         
-        <p className="text-gray-600 leading-relaxed">
+        <p className="text-gray-600 leading-relaxed mb-4">
           {description}
         </p>
+
+        {/* Feature highlights */}
+        <div className="flex flex-wrap gap-2 mt-4">
+          {highlights[title]?.map((highlight, i) => (
+            <span 
+              key={i}
+              className={`px-2.5 py-1 ${colors.accent} rounded-full text-xs font-semibold`}
+            >
+              {highlight}
+            </span>
+          ))}
+        </div>
+
+        {/* Bottom accent line that appears on hover */}
+        <div className={`mt-6 h-0.5 bg-gradient-to-r ${colors.gradient} opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-full`} />
       </div>
     </motion.div>
+  )
+}
+
+function PixelSparkleDecoration() {
+  return (
+    <svg viewBox="0 0 48 48" fill="none" className="w-full h-full text-gray-400">
+      <rect x="20" y="4" width="8" height="8" fill="currentColor" />
+      <rect x="12" y="12" width="8" height="8" fill="currentColor" />
+      <rect x="28" y="12" width="8" height="8" fill="currentColor" />
+      <rect x="4" y="20" width="8" height="8" fill="currentColor" />
+      <rect x="20" y="20" width="8" height="8" fill="currentColor" />
+      <rect x="36" y="20" width="8" height="8" fill="currentColor" />
+      <rect x="12" y="28" width="8" height="8" fill="currentColor" />
+      <rect x="28" y="28" width="8" height="8" fill="currentColor" />
+      <rect x="20" y="36" width="8" height="8" fill="currentColor" />
+    </svg>
   )
 }
 

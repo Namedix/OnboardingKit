@@ -48,6 +48,7 @@ export default function Navigation() {
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center gap-8">
             <NavLink href="#features">Features</NavLink>
+            <NavLink href="#builder">Builder</NavLink>
             <NavLink href="#analytics">Analytics</NavLink>
             <NavLink href="#preview">Preview</NavLink>
             <NavLink href="#templates">Templates</NavLink>
