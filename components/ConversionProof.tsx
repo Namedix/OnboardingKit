@@ -1,3 +1,7 @@
+'use client'
+
+import { motion } from 'framer-motion'
+
 export default function ConversionProof() {
   return (
     <section className="py-24 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-purple-50 via-white to-blue-50 relative overflow-hidden">
@@ -5,10 +9,22 @@ export default function ConversionProof() {
       
       <div className="max-w-7xl mx-auto relative z-10">
         {/* Main stat */}
-        <div className="text-center mb-16">
-          <div className="inline-block px-4 py-1 mb-6 bg-green-100 text-green-700 rounded-full text-sm font-medium">
+        <motion.div 
+          className="text-center mb-16"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-100px" }}
+          transition={{ duration: 0.6 }}
+        >
+          <motion.div 
+            className="inline-block px-4 py-1 mb-6 bg-green-100 text-green-700 rounded-full text-sm font-medium"
+            initial={{ opacity: 0, scale: 0.8 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true, margin: "-100px" }}
+            transition={{ duration: 0.5, delay: 0.1 }}
+          >
             Proven Results
-          </div>
+          </motion.div>
           <h2 className="text-5xl sm:text-6xl font-bold mb-6">
             <span className="text-gradient">37% improvement</span>
             <br />
@@ -17,7 +33,7 @@ export default function ConversionProof() {
           <p className="text-xl text-gray-600 max-w-2xl mx-auto">
             Apps improved onboarding completion by up to 37% after switching to OnboardingKit.
           </p>
-        </div>
+        </motion.div>
 
         {/* Stats grid */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
@@ -25,16 +41,19 @@ export default function ConversionProof() {
             value="37%"
             label="Higher completion rate"
             description="Users finish onboarding flows"
+            index={0}
           />
           <StatCard
             value="2.4x"
             label="Faster iteration"
             description="Ship new flows without app updates"
+            index={1}
           />
           <StatCard
             value="89%"
             label="Developer satisfaction"
             description="Would recommend to peers"
+            index={2}
           />
         </div>
 
@@ -48,6 +67,7 @@ export default function ConversionProof() {
             role="Head of Product"
             metric="+27%"
             metricLabel="completion rate"
+            index={0}
           />
           <SuccessCard
             company="HealthTracker"
@@ -57,6 +77,7 @@ export default function ConversionProof() {
             role="Engineering Lead"
             metric="10x"
             metricLabel="faster shipping"
+            index={1}
           />
         </div>
       </div>
@@ -64,13 +85,20 @@ export default function ConversionProof() {
   )
 }
 
-function StatCard({ value, label, description }: {
+function StatCard({ value, label, description, index }: {
   value: string
   label: string
   description: string
+  index: number
 }) {
   return (
-    <div className="bg-white border-2 border-gray-200 rounded-2xl p-8 text-center hover:border-purple-300 hover:shadow-lg transition-all">
+    <motion.div 
+      className="bg-white border-2 border-gray-200 rounded-2xl p-8 text-center hover:border-purple-300 hover:shadow-lg"
+      initial={{ opacity: 0, y: 30 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-100px", amount: 0.3 }}
+      transition={{ duration: 0.6, delay: index * 0.1 }}
+    >
       <div className="text-5xl font-bold text-gradient mb-3">
         {value}
       </div>
@@ -80,7 +108,7 @@ function StatCard({ value, label, description }: {
       <div className="text-sm text-gray-600">
         {description}
       </div>
-    </div>
+    </motion.div>
   )
 }
 
@@ -91,7 +119,8 @@ function SuccessCard({
   author, 
   role, 
   metric, 
-  metricLabel 
+  metricLabel,
+  index
 }: {
   company: string
   logo: string
@@ -100,9 +129,16 @@ function SuccessCard({
   role: string
   metric: string
   metricLabel: string
+  index: number
 }) {
   return (
-    <div className="bg-white border-2 border-gray-200 rounded-2xl p-8 hover:border-purple-300 hover:shadow-xl transition-all">
+    <motion.div 
+      className="bg-white border-2 border-gray-200 rounded-2xl p-8 hover:border-purple-300 hover:shadow-xl"
+      initial={{ opacity: 0, y: 30 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-100px", amount: 0.3 }}
+      transition={{ duration: 0.6, delay: index * 0.2 }}
+    >
       <div className="flex items-center gap-4 mb-6">
         <div className="text-4xl">{logo}</div>
         <div>
@@ -127,7 +163,7 @@ function SuccessCard({
           <div className="text-sm text-gray-600">{role}</div>
         </div>
       </div>
-    </div>
+    </motion.div>
   )
 }
 

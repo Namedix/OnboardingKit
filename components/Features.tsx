@@ -1,6 +1,14 @@
+'use client'
+
+import { motion } from 'framer-motion'
 import PixelIcon from './PixelIcon'
 
-const features = [
+const features: Array<{
+  icon: string
+  title: string
+  description: string
+  color: 'purple' | 'blue' | 'green' | 'pink'
+}> = [
   {
     icon: 'mobile',
     title: 'Native SDKs',
@@ -46,10 +54,22 @@ export default function Features() {
       
       <div className="max-w-7xl mx-auto relative z-10">
         {/* Section header */}
-        <div className="text-center mb-16">
-          <div className="inline-block px-4 py-1 mb-4 bg-purple-100 text-purple-700 rounded-full text-sm font-medium">
+        <motion.div 
+          className="text-center mb-16"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-100px" }}
+          transition={{ duration: 0.6 }}
+        >
+          <motion.div 
+            className="inline-block px-4 py-1 mb-4 bg-purple-100 text-purple-700 rounded-full text-sm font-medium"
+            initial={{ opacity: 0, scale: 0.8 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true, margin: "-100px" }}
+            transition={{ duration: 0.5, delay: 0.1 }}
+          >
             Features
-          </div>
+          </motion.div>
           <h2 className="text-4xl sm:text-5xl font-bold mb-4">
             Everything you need to
             <br />
@@ -58,19 +78,31 @@ export default function Features() {
           <p className="text-xl text-gray-600 max-w-2xl mx-auto">
             Built for developers who want powerful tools without the complexity
           </p>
-        </div>
+        </motion.div>
 
         {/* Features grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {features.map((feature, index) => (
-            <FeatureCard key={index} {...feature} />
+            <FeatureCard key={index} {...feature} index={index} />
           ))}
         </div>
 
         {/* Tech stack callout */}
-        <div className="mt-20 bg-gradient-to-br from-gray-50 to-purple-50 border border-gray-200 rounded-2xl p-8 sm:p-12">
+        <motion.div 
+          className="mt-20 bg-gradient-to-br from-gray-50 to-purple-50 border border-gray-200 rounded-2xl p-8 sm:p-12"
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-100px" }}
+          transition={{ duration: 0.6 }}
+        >
           <div className="flex flex-col md:flex-row items-center justify-between gap-8">
-            <div className="flex-1">
+            <motion.div 
+              className="flex-1"
+              initial={{ opacity: 0, x: -20 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, margin: "-100px" }}
+              transition={{ duration: 0.6, delay: 0.2 }}
+            >
               <h3 className="text-2xl font-bold mb-3">Developer-first API</h3>
               <p className="text-gray-600 mb-4">
                 Type-safe SDKs, comprehensive documentation, and webhook support. 
@@ -82,8 +114,14 @@ export default function Features() {
                 <span className="px-3 py-1 bg-white border border-gray-200 rounded-full text-sm font-mono">TypeScript</span>
                 <span className="px-3 py-1 bg-white border border-gray-200 rounded-full text-sm font-mono">REST API</span>
               </div>
-            </div>
-            <div className="bg-gray-900 rounded-lg p-6 text-left shadow-xl border border-gray-800 min-w-[280px]">
+            </motion.div>
+            <motion.div 
+              className="bg-gray-900 rounded-lg p-6 text-left shadow-xl border border-gray-800 min-w-[280px]"
+              initial={{ opacity: 0, x: 20 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, margin: "-100px" }}
+              transition={{ duration: 0.6, delay: 0.3 }}
+            >
               <pre className="text-xs font-mono">
                 <code>
                   <span className="text-purple-400">OnboardingKit</span>
@@ -103,22 +141,30 @@ export default function Features() {
                   <span className="text-gray-400">{"  }"}</span>
                 </code>
               </pre>
-            </div>
+            </motion.div>
           </div>
-        </div>
+        </motion.div>
       </div>
     </section>
   )
 }
 
-function FeatureCard({ icon, title, description, color }: {
+function FeatureCard({ icon, title, description, color, index }: {
   icon: string
   title: string
   description: string
   color: 'purple' | 'blue' | 'green' | 'pink'
+  index: number
 }) {
   return (
-    <div className="group relative bg-white border-2 border-gray-200 rounded-2xl p-8 hover:border-purple-300 hover:shadow-xl transition-all duration-300 hover:-translate-y-1">
+    <motion.div 
+      className="group relative bg-white border-2 border-gray-200 rounded-2xl p-8 hover:border-purple-300 hover:shadow-xl"
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-100px", amount: 0.3 }}
+      transition={{ duration: 0.6, delay: index * 0.1 }}
+      whileHover={{ y: -4, transition: { duration: 0.2 } }}
+    >
       {/* Gradient overlay on hover */}
       <div className="absolute inset-0 bg-gradient-to-br from-purple-50/50 to-blue-50/50 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity" />
       
@@ -135,7 +181,7 @@ function FeatureCard({ icon, title, description, color }: {
           {description}
         </p>
       </div>
-    </div>
+    </motion.div>
   )
 }
 

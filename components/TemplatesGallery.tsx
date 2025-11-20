@@ -1,3 +1,7 @@
+'use client'
+
+import { motion } from 'framer-motion'
+
 const templates = [
   {
     name: 'Finance Onboarding',
@@ -56,10 +60,22 @@ export default function TemplatesGallery() {
       
       <div className="max-w-7xl mx-auto relative z-10">
         {/* Section header */}
-        <div className="text-center mb-16">
-          <div className="inline-block px-4 py-1 mb-4 bg-blue-100 text-blue-700 rounded-full text-sm font-medium">
+        <motion.div 
+          className="text-center mb-16"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-100px" }}
+          transition={{ duration: 0.6 }}
+        >
+          <motion.div 
+            className="inline-block px-4 py-1 mb-4 bg-blue-100 text-blue-700 rounded-full text-sm font-medium"
+            initial={{ opacity: 0, scale: 0.8 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true, margin: "-100px" }}
+            transition={{ duration: 0.5, delay: 0.1 }}
+          >
             Templates
-          </div>
+          </motion.div>
           <h2 className="text-4xl sm:text-5xl font-bold mb-4">
             Start with
             <br />
@@ -69,17 +85,23 @@ export default function TemplatesGallery() {
             Handcrafted onboarding flows inspired by the world's best apps. 
             Customize to match your brand in minutes.
           </p>
-        </div>
+        </motion.div>
 
         {/* Templates grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
           {templates.map((template, index) => (
-            <TemplateCard key={index} {...template} />
+            <TemplateCard key={index} {...template} index={index} />
           ))}
         </div>
 
         {/* CTA */}
-        <div className="text-center bg-gradient-to-br from-purple-50 to-blue-50 border-2 border-purple-200 rounded-2xl p-12">
+        <motion.div 
+          className="text-center bg-gradient-to-br from-purple-50 to-blue-50 border-2 border-purple-200 rounded-2xl p-12"
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-100px" }}
+          transition={{ duration: 0.6 }}
+        >
           <h3 className="text-2xl font-bold mb-3">Need something custom?</h3>
           <p className="text-gray-600 mb-6 max-w-xl mx-auto">
             Use our AI generator to create a unique onboarding flow tailored to your app. 
@@ -88,7 +110,7 @@ export default function TemplatesGallery() {
           <button className="px-8 py-4 bg-gradient-to-r from-purple-600 to-indigo-600 text-white font-semibold rounded-lg hover:from-purple-700 hover:to-indigo-700 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:ring-offset-2 transform hover:scale-105 transition-all shadow-lg">
             Try AI Generator
           </button>
-        </div>
+        </motion.div>
       </div>
     </section>
   )
@@ -100,7 +122,8 @@ function TemplateCard({
   badge, 
   screens, 
   color, 
-  description 
+  description,
+  index
 }: {
   name: string
   category: string
@@ -108,9 +131,17 @@ function TemplateCard({
   screens: number
   color: string
   description: string
+  index: number
 }) {
   return (
-    <div className="group relative bg-white border-2 border-gray-200 rounded-2xl overflow-hidden hover:border-purple-300 hover:shadow-xl transition-all duration-300 hover:-translate-y-1 cursor-pointer">
+    <motion.div 
+      className="group relative bg-white border-2 border-gray-200 rounded-2xl overflow-hidden hover:border-purple-300 hover:shadow-xl cursor-pointer"
+      initial={{ opacity: 0, y: 30 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-100px", amount: 0.3 }}
+      transition={{ duration: 0.6, delay: index * 0.1 }}
+      whileHover={{ y: -4, transition: { duration: 0.2 } }}
+    >
       {/* Preview area */}
       <div className={`h-48 bg-gradient-to-br ${color} relative overflow-hidden`}>
         {/* Pixel grid overlay */}
@@ -170,7 +201,7 @@ function TemplateCard({
           {description}
         </p>
       </div>
-    </div>
+    </motion.div>
   )
 }
 
