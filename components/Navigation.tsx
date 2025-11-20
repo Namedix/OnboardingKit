@@ -2,9 +2,12 @@
 
 import { motion } from 'framer-motion'
 import { useState, useEffect } from 'react'
+import { usePathname } from 'next/navigation'
 
 export default function Navigation() {
   const [isScrolled, setIsScrolled] = useState(false)
+  const pathname = usePathname()
+  const isHomePage = pathname === '/'
 
   useEffect(() => {
     const handleScroll = () => {
@@ -28,11 +31,17 @@ export default function Navigation() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16 sm:h-20">
           {/* Logo */}
-          <motion.div
+          <motion.a
+            href="/"
             className="flex items-center gap-2 cursor-pointer"
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
-            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+            onClick={(e) => {
+              if (isHomePage) {
+                e.preventDefault()
+                window.scrollTo({ top: 0, behavior: 'smooth' })
+              }
+            }}
           >
             <div className="w-8 h-8 sm:w-10 sm:h-10 bg-gradient-to-br from-purple-600 to-indigo-600 rounded-lg flex items-center justify-center shadow-lg">
               <span className="text-white font-bold text-sm sm:text-base">OK</span>
@@ -43,15 +52,16 @@ export default function Navigation() {
                 Native Mobile Onboarding
               </div>
             </div>
-          </motion.div>
+          </motion.a>
 
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center gap-8">
-            <NavLink href="#features">Features</NavLink>
-            <NavLink href="#builder">Builder</NavLink>
-            <NavLink href="#analytics">Analytics</NavLink>
-            <NavLink href="#preview">Preview</NavLink>
-            <NavLink href="#templates">Templates</NavLink>
+            <NavLink href={isHomePage ? "#features" : "/#features"}>Features</NavLink>
+            <NavLink href={isHomePage ? "#builder" : "/#builder"}>Builder</NavLink>
+            <NavLink href={isHomePage ? "#analytics" : "/#analytics"}>Analytics</NavLink>
+            <NavLink href={isHomePage ? "#preview" : "/#preview"}>Preview</NavLink>
+            <NavLink href={isHomePage ? "#templates" : "/#templates"}>Templates</NavLink>
+            <NavLink href="/generator" isPage>AI Generator</NavLink>
           </div>
 
           {/* CTA Button */}
@@ -68,13 +78,20 @@ export default function Navigation() {
   )
 }
 
-function NavLink({ href, children }: { href: string; children: React.ReactNode }) {
+function NavLink({ href, children, isPage = false }: { href: string; children: React.ReactNode; isPage?: boolean }) {
   return (
     <a
       href={href}
-      className="text-gray-600 hover:text-purple-600 font-medium transition-colors relative group"
+      className={`text-gray-600 hover:text-purple-600 font-medium transition-colors relative group ${
+        isPage ? 'flex items-center gap-1' : ''
+      }`}
     >
       {children}
+      {isPage && (
+        <svg className="w-3 h-3 opacity-50" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+        </svg>
+      )}
       <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-gradient-to-r from-purple-600 to-indigo-600 transition-all group-hover:w-full" />
     </a>
   )
